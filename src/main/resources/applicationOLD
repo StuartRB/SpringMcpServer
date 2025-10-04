@@ -1,0 +1,5 @@
+spring.application.name=mcp
+spring.ai.mcp.server.name=webmvc-mcp-server
+spring.ai.mcp.server.sse-message-endpoint=/mcp/messages
+spring.ai.mcp.server.type=SYNC
+spring.ai.mcp.server.version=1.0.0
