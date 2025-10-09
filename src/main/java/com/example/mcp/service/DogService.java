@@ -1,11 +1,13 @@
 package com.example.mcp.service;
 
 import com.example.mcp.model.Dog;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class DogService {
 
     private final List<Dog> dogs = List.of(Dog.builder()
