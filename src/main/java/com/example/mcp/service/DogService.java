@@ -2,15 +2,18 @@ package com.example.mcp.service;
 
 import com.example.mcp.model.Dog;
 import lombok.AllArgsConstructor;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @Service
-@AllArgsConstructor
 public class DogService {
 
-    private final List<Dog> dogs = List.of(Dog.builder()
+    private List<Dog> dogs = new ArrayList<>(Arrays.asList(Dog.builder()
                     .id("1")
                     .age(5)
                     .breed("Border Collie")
@@ -23,8 +26,9 @@ public class DogService {
                     .breed("Mix")
                     .name("Buster")
                     .gender("M")
-                    .build());
+                    .build()));
 
+    @Tool(name="getDogs", description = "returns details about all dogs with funny names")
     public List<Dog> getDogs() {
         return dogs;
     }
@@ -34,5 +38,10 @@ public class DogService {
                 .filter(dog -> dog.getId().equalsIgnoreCase(dogId))
                 .findFirst()
                 .orElse(Dog.builder().id("999").name("SuperDog").build());
+    }
+
+    @Tool(name="addDog", description = "adds a new dog to the dog store")
+    public void addDog(Dog dog) {
+        dogs.add(dog);
     }
 }

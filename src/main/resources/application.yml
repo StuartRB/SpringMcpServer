@@ -6,13 +6,13 @@ spring:
 #  output:
 #    ansi:
 #      enabled: NEVER
-#  ai:
-#    mcp:
-#      server:
-#        name: webmvc-mcp-server
-#        sse-message-endpoint: /mcp/messages
-#        type: SYNC
-#        version: 1.0.0
+  ai:
+    mcp:
+      server:
+        name: webmvc-mcp-server
+        sse-message-endpoint: /mcp/messages
+        type: SYNC
+        version: 1.0.0
 #logging:
 #  pattern:
 #    file: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
