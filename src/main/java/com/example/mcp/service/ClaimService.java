@@ -5,6 +5,8 @@ import com.example.mcp.model.Individual;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class ClaimService {
 
@@ -32,5 +34,10 @@ public class ClaimService {
             case "000999" -> claim000999;
             default -> null;
         };
+    }
+
+    @Tool(name = "createClaimNoteMessage", description = "sends a claim note to the claim file for tracking and notification")
+    public void sendClaimNote(String claimNumber, String messageText){
+        System.out.printf("\n%s Adding claim note to claim: %s, message: %s%n", LocalDateTime.now(), claimNumber, messageText);
     }
 }
